@@ -1,0 +1,47 @@
+== AC1a: 状态枚举 6 个 ==
+ six_states 
+------------
+          6
+(1 row)
+
+== AC1b: 进入条件与下一状态无空值 ==
+ null_rows 
+-----------
+         0
+(1 row)
+
+== AC1c: 六状态中文名（订单逐字） ==
+    status     | status_name_cn 
+---------------+----------------
+ active        | 生效中
+ expired       | 已到期
+ expiring_soon | 即将到期
+ pending       | 待生效
+ renewed       | 已续约
+ terminated    | 已终止
+(6 rows)
+
+== AC2a: 会籍费字段 L4 + BIGINT 恰 1 行 ==
+ fee_rows 
+----------
+        1
+(1 row)
+
+== AC3a: 一家企业同一时间只能有一个生效中会籍（违反分组应 0 行） ==
+ org_id | count 
+--------+-------
+(0 rows)
+
+== 补充: 部分唯一索引存在性 ==
+      indexname       
+----------------------
+ ux_membership_active
+(1 row)
+
+== 补充: 允许流转对 9 条 ==
+ allowed_pairs 
+---------------
+             9
+(1 row)
+
+== 说明: 违规场景为交互式拒绝（触发器 422 / 唯一索引冲突），演示见 pytest tests/test_membership_dict.py 与 verification_log.md ==
